@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0f">
+<title>Блок Бласт — Материалы Pro</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden; position: fixed;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+    touch-action: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :root {
+    --bg: #050508; --text: #ffffff; --text-2: rgba(255,255,255,0.6);
+    --accent: #ffd60a; --accent-2: #ff9f0a; --success: #30d158; --danger: #ff453a;
+    --blob-1: #ffd60a; --blob-2: #0a84ff; --blob-3: #bf5af2; --blob-4: #ff375f; --blob-5: #30d158;
+    --glass-bg: rgba(20,20,30,0.75); --glass-border: rgba(255,255,255,0.28); --glass-highlight: rgba(255,255,255,0.55);
+  }
+
+  body[data-theme="light"] {
+    --bg: #dde5f0; --text: #0a0a12; --text-2: rgba(10,10,18,0.6);
+    --accent: #ff9500; --accent-2: #ff6b00; --success: #34c759; --danger: #ff3b30;
+    --blob-1: #ffb340; --blob-2: #5ac8fa; --blob-3: #bf5af2; --blob-4: #ff375f; --blob-5: #30d158;
+    --glass-bg: rgba(255,255,255,0.8); --glass-border: rgba(255,255,255,0.95); --glass-highlight: rgba(255,255,255,1);
+  }
+
+  body[data-theme="neon"] {
+    --bg: #0a0014; --text: #e0ffe0; --text-2: rgba(224,255,224,0.6);
+    --accent: #00ffff; --accent-2: #ff00ff; --success: #00ff88; --danger: #ff0080;
+    --blob-1: #00ffff; --blob-2: #ff00ff; --blob-3: #00ff88; --blob-4: #ff0080; --blob-5: #ffff00;
+    --glass-bg: rgba(10,0,20,0.85); --glass-border: rgba(0,255,255,0.4); --glass-highlight: rgba(0,255,255,0.8);
+  }
+
+  body[data-theme="cyberpunk"] {
+    --bg: #0d0221; --text: #f0f0ff; --text-2: rgba(240,240,255,0.6);
+    --accent: #f7e600; --accent-2: #ff2a6d; --success: #05ffa1; --danger: #ff2a6d;
+    --blob-1: #f7e600; --blob-2: #ff2a6d; --blob-3: #05ffa1; --blob-4: #b967ff; --blob-5: #01cdfe;
+    --glass-bg: rgba(13,2,33,0.85); --glass-border: rgba(247,230,0,0.4); --glass-highlight: rgba(247,230,0,0.8);
+  }
+
+  body[data-theme="retro"] {
+    --bg: #1a1a2e; --text: #f0e6d2; --text-2: rgba(240,230,210,0.6);
+    --accent: #ffc93c; --accent-2: #ff6b35; --success: #4caf50; --danger: #e63946;
+    --blob-1: #ffc93c; --blob-2: #ff6b35; --blob-3: #4caf50; --blob-4: #e63946; --blob-5: #2196f3;
+    --glass-bg: rgba(26,26,46,0.85); --glass-border: rgba(255,201,60,0.4); --glass-highlight: rgba(255,201,60,0.8);
+  }
+
+  body[data-theme="custom"] {
+    --bg: var(--c-bg, #050508);
+    --accent: var(--c-accent, #ffd60a);
+    --accent-2: var(--c-accent, #ffd60a);
+    --blob-1: var(--c-accent, #ffd60a);
+  }
+
+  body { background: var(--bg); color: var(--text); transition: background 0.5s ease; }
+
+  .aurora-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: var(--bg); }
+  .aurora-blob { position: absolute; border-radius: 50%; opacity: 0.35; animation: blobFloat 24s ease-in-out infinite; }
+  .aurora-blob:nth-child(1) { width: 400px; height: 400px; top: 0%; left: -15%; background: radial-gradient(circle, var(--blob-1) 0%, transparent 70%); animation-delay: 0s; }
+  .aurora-blob:nth-child(2) { width: 350px; height: 350px; top: 40%; right: -15%; background: radial-gradient(circle, var(--blob-2) 0%, transparent 70%); animation-delay: -8s; }
+  .aurora-blob:nth-child(3) { width: 300px; height: 300px; bottom: 0%; left: 10%; background: radial-gradient(circle, var(--blob-3) 0%, transparent 70%); animation-delay: -16s; }
+  .aurora-blob:nth-child(4) { width: 280px; height: 280px; top: 65%; right: 20%; background: radial-gradient(circle, var(--blob-4) 0%, transparent 70%); animation-delay: -4s; }
+  .aurora-blob:nth-child(5) { width: 250px; height: 250px; top: 25%; left: 45%; background: radial-gradient(circle, var(--blob-5) 0%, transparent 70%); animation-delay: -12s; }
+  @keyframes blobFloat {
+    0%, 100% { transform: translate3d(0,0,0) scale(1); }
+    25%  { transform: translate3d(50px,-60px,0) scale(1.12); }
+    50%  { transform: translate3d(-35px,45px,0) scale(0.92); }
+    75%  { transform: translate3d(60px,25px,0) scale(1.08); }
+  }
+
+  .game-container {
+    position: relative; z-index: 10;
+    display: flex; flex-direction: column; align-items: center;
+    width: 100%; height: 100%; max-width: 500px; margin: 0 auto;
+    padding: 10px; gap: 10px;
+  }
+
+  .header { display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 6px; }
+
+  .score-box {
+    border-radius: 18px; padding: 8px 14px; text-align: center; min-width: 76px;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    background:
+      linear-gradient(180deg,
+        rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.10) 15%,
+        rgba(255,255,255,0.03) 50%, rgba(255,255,255,0.08) 85%,
+        rgba(255,255,255,0.14) 100%),
+      var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-top-color: var(--glass-highlight);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5), 0 2px 6px rgba(0,0,0,0.35), inset 0 1.5px 0 rgba(255,255,255,0.75);
+    position: relative; overflow: hidden;
+  }
+  .score-box.bump { animation: scoreBump 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  @keyframes scoreBump { 0% { transform: scale(1); } 40% { transform: scale(1.15); } 100% { transform: scale(1); } }
+  .score-label { font-size: 9px; opacity: 0.7; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-2); font-weight: 700; position: relative; z-index: 4; }
+  .score-value { font-size: 24px; font-weight: 800; color: var(--accent); line-height: 1.15; font-variant-numeric: tabular-nums; position: relative; z-index: 4; }
+  .best-value { font-size: 20px; font-weight: 800; color: var(--success); line-height: 1.15; font-variant-numeric: tabular-nums; position: relative; z-index: 4; }
+
+  .top-controls { display: flex; gap: 4px; }
+
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 12px; color: var(--text);
+    font-size: 16px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    touch-action: manipulation;
+    background:
+      linear-gradient(180deg,
+        rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.10) 15%,
+        rgba(255,255,255,0.03) 50%, rgba(255,255,255,0.08) 85%,
+        rgba(255,255,255,0.14) 100%),
+      var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-top-color: var(--glass-highlight);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5), 0 2px 6px rgba(0,0,0,0.35), inset 0 1.5px 0 rgba(255,255,255,0.75);
+    position: relative; overflow: hidden;
+  }
+  .icon-btn:active { transform: scale(0.85); }
+
+  .board-wrapper { position: relative; display: flex; align-items: center; justify-content: center; }
+
+  .board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    gap: 3px; padding: 8px; border-radius: 26px;
+    background:
+      linear-gradient(180deg,
+        rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.08) 10%,
+        rgba(255,255,255,0.03) 40%, rgba(255,255,255,0.05) 70%,
+        rgba(255,255,255,0.10) 100%),
+      rgba(15,15,25,0.85);
+    border: 1.5px solid var(--glass-border);
+    border-top-color: var(--glass-highlight);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.7), 0 8px 20px rgba(0,0,0,0.45), inset 0 2px 0 rgba(255,255,255,0.75), inset 0 -2px 0 rgba(0,0,0,0.35);
+    position: relative; overflow: hidden;
+    transition: background 0.5s, border-color 0.5s;
+  }
+  .board.shake { animation: shake 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+  @keyframes shake {
+    0%, 100% { transform: translate3d(0,0,0); }
+    15% { transform: translate3d(-5px, 3px, 0); }
+    30% { transform: translate3d(5px, -3px, 0); }
+    45% { transform: translate3d(-4px, -2px, 0); }
+    60% { transform: translate3d(4px, 2px, 0); }
+    80% { transform: translate3d(-2px, 0, 0); }
+  }
+  .board.shake-strong { animation: shakeStrong 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+  @keyframes shakeStrong {
+    0%, 100% { transform: translate3d(0,0,0); }
+    15% { transform: translate3d(-10px, 5px, 0); }
+    30% { transform: translate3d(10px, -5px, 0); }
+    45% { transform: translate3d(-8px, -4px, 0); }
+    60% { transform: translate3d(8px, 4px, 0); }
+    80% { transform: translate3d(-4px, 0, 0); }
+  }
+
+  /* ===== БАЗОВАЯ КЛЕТКА ===== */
+  .cell {
+    border-radius: 7px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+    transition: background 0.2s;
+    position: relative;
+    z-index: 2;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .cell.filled {
+    border: none;
+    animation: cellPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes cellPop {
+    0%   { transform: scale(0.88); opacity: 0.5; }
+    65%  { transform: scale(1.08); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .cell:active:not(.filled):not(.clearing) {
+    transform: scale(0.94);
+    background: rgba(255,255,255,0.08);
+  }
+  .cell.ripple::after {
+    content: ''; position: absolute; inset: 0; border-radius: inherit;
+    background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 70%);
+    animation: rippleAnim 0.5s ease-out forwards; pointer-events: none;
+  }
+  @keyframes rippleAnim {
+    0% { transform: scale(0.3); opacity: 1; }
+    100% { transform: scale(2.5); opacity: 0; }
+  }
+  .cell.preview-ok {
+    background: rgba(255,255,255,0.6) !important;
+    opacity: 0.65;
+    box-shadow: 0 0 12px rgba(255,255,255,0.5);
+  }
+  .cell.preview-bad {
+    background: var(--danger) !important; opacity: 0.7;
+    box-shadow: 0 0 12px var(--danger);
+  }
+  .cell.hint {
+    background: rgba(48, 209, 88, 0.35) !important;
+    border: 1px solid rgba(48, 209, 88, 0.6);
+    animation: hintPulse 1s ease-in-out infinite;
+  }
+  @keyframes hintPulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 0.85; } }
+
+  /* ==================== ВИЗУАЛ КАЖДОГО МАТЕРИАЛА ==================== */
+
+  body[data-material="jelly"] .cell.filled {
+    border-radius: 10px;
+    box-shadow:
+      inset 0 -3px 0 rgba(0,0,0,0.25),
+      inset 0 3px 0 rgba(255,255,255,0.55),
+      inset 0 0 15px rgba(255,255,255,0.25),
+      0 4px 14px rgba(0,0,0,0.3);
+    filter: saturate(1.3) brightness(1.05);
+  }
+  body[data-material="jelly"] .cell.filled::before {
+    content: ''; position: absolute; top: 8%; left: 15%; width: 35%; height: 25%;
+    border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.85), transparent 70%); pointer-events: none;
+  }
+
+  body[data-material="paper"] .cell.filled {
+    border-radius: 2px;
+    box-shadow: inset 0 -1px 0 rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.15), 0 1px 3px rgba(0,0,0,0.25);
+    filter: saturate(0.85) contrast(0.95);
+  }
+  body[data-material="paper"] .cell.filled::after {
+    content: ''; position: absolute; top: 0; right: 0; width: 30%; height: 30%;
+    background: linear-gradient(225deg, transparent 50%, rgba(0,0,0,0.25) 50%, rgba(0,0,0,0.15) 100%); pointer-events: none;
+  }
+
+  body[data-material="stone"] .cell.filled {
+    border-radius: 4px;
+    box-shadow:
+      inset 0 -2px 0 rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.2),
+      inset 2px 0 0 rgba(0,0,0,0.2), inset 0 0 10px rgba(0,0,0,0.4), 0 2px 5px rgba(0,0,0,0.55);
+    filter: saturate(0.5) contrast(1.15) brightness(0.8);
+  }
+  body[data-material="stone"] .cell.filled::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      linear-gradient(135deg, transparent 30%, rgba(0,0,0,0.35) 30%, rgba(0,0,0,0.35) 32%, transparent 32%),
+      linear-gradient(45deg, transparent 60%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0.3) 62%, transparent 62%);
+    pointer-events: none;
+  }
+
+  body[data-material="glass"] .cell.filled {
+    border-radius: 5px;
+    box-shadow:
+      inset 0 -2px 0 rgba(0,0,0,0.25), inset 0 3px 0 rgba(255,255,255,0.85),
+      inset 0 0 8px rgba(255,255,255,0.35), 0 3px 10px rgba(0,0,0,0.35);
+    filter: saturate(1.1) brightness(1.2);
+    opacity: 0.82;
+  }
+  body[data-material="glass"] .cell.filled::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 50%; height: 100%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.6) 0%, transparent 60%);
+    transform: skewX(-15deg); pointer-events: none;
+  }
+
+  body[data-material="fabric"] .cell.filled {
+    border-radius: 12px;
+    box-shadow: inset 0 -2px 0 rgba(0,0,0,0.3), inset 0 2px 0 rgba(255,255,255,0.25), inset 0 0 12px rgba(0,0,0,0.2);
+    filter: saturate(0.95) contrast(0.92);
+  }
+  body[data-material="fabric"] .cell.filled::before {
+    content: ''; position: absolute; inset: 3px;
+    border: 1px dashed rgba(255,255,255,0.35); border-radius: 9px; pointer-events: none;
+  }
+  body[data-material="fabric"] .cell.filled::after {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(90deg, transparent 0, transparent 3px, rgba(0,0,0,0.08) 3px, rgba(0,0,0,0.08) 4px);
+    pointer-events: none;
+  }
+
+  body[data-material="neon"] .cell.filled {
+    border-radius: 6px;
+    box-shadow:
+      inset 0 -2px 0 rgba(0,0,0,0.3), inset 0 2px 0 rgba(255,255,255,0.6),
+      0 0 15px currentColor, 0 0 30px currentColor;
+    filter: brightness(1.35) saturate(1.6);
+    animation: cellPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), neonPulse 1.8s ease-in-out infinite;
+  }
+  @keyframes neonPulse {
+    0%, 100% { filter: brightness(1.35) saturate(1.6); }
+    50% { filter: brightness(1.6) saturate(1.8); }
+  }
+
+  body[data-material="crystal"] .cell.filled {
+    border-radius: 2px;
+    box-shadow:
+      inset 0 -3px 0 rgba(0,0,0,0.45), inset 0 3px 0 rgba(255,255,255,0.7),
+      inset 2px 0 0 rgba(255,255,255,0.35), inset -2px 0 0 rgba(0,0,0,0.25), 0 4px 12px rgba(0,0,0,0.45);
+    filter: saturate(1.4) brightness(1.15);
+  }
+  body[data-material="crystal"] .cell.filled::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent 45%, rgba(255,255,255,0.4) 45%, rgba(255,255,255,0.4) 50%, transparent 50%);
+    pointer-events: none;
+  }
+
+  body[data-material="wood"] .cell.filled {
+    border-radius: 4px;
+    box-shadow: inset 0 -3px 0 rgba(0,0,0,0.55), inset 0 2px 0 rgba(255,255,255,0.2), inset 0 0 12px rgba(0,0,0,0.3);
+    filter: sepia(0.35) saturate(0.95) brightness(0.9);
+  }
+  body[data-material="wood"] .cell.filled::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg, transparent 0, transparent 2px, rgba(0,0,0,0.12) 2px, rgba(0,0,0,0.12) 3px);
+    pointer-events: none;
+  }
+
+  body[data-material="bubble"] .cell.filled {
+    border-radius: 50%;
+    box-shadow:
+      inset 0 -4px 0 rgba(0,0,0,0.15), inset 0 4px 0 rgba(255,255,255,0.7),
+      inset 0 0 12px rgba(255,255,255,0.5), 0 4px 16px rgba(0,0,0,0.25);
+    filter: saturate(1.3) brightness(1.25);
+    opacity: 0.78;
+  }
+  body[data-material="bubble"] .cell.filled::before {
+    content: ''; position: absolute; top: 15%; left: 20%; width: 30%; height: 30%;
+    border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.95), transparent 70%); pointer-events: none;
+  }
+
+  body[data-material="magic"] .cell.filled {
+    border-radius: 8px;
+    box-shadow:
+      inset 0 -2px 0 rgba(0,0,0,0.45), inset 0 2px 0 rgba(255,255,255,0.55),
+      0 0 18px rgba(191,90,242,0.7), 0 0 36px rgba(191,90,242,0.35);
+    filter: saturate(1.5) brightness(1.1) hue-rotate(10deg);
+    animation: cellPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), magicPulse 2.2s ease-in-out infinite;
+  }
+  @keyframes magicPulse {
+    0%, 100% { filter: saturate(1.5) brightness(1.1) hue-rotate(10deg); }
+    50% { filter: saturate(1.8) brightness(1.3) hue-rotate(-15deg); }
+  }
+  body[data-material="magic"] .cell.filled::before {
+    content: ''; position: absolute; top: 20%; left: 25%; width: 20%; height: 20%;
+    border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.9), transparent 70%);
+    pointer-events: none; animation: sparkle 1.5s ease-in-out infinite;
+  }
+  @keyframes sparkle { 0%, 100% { opacity: 0.4; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.2); } }
+
+  /* ===== РАЗРУШЕНИЕ ===== */
+  .cell.clearing { z-index: 10; }
+
+  body[data-material="jelly"] .cell.clearing { animation: jellyDissolve 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+  @keyframes jellyDissolve {
+    0%   { transform: scale(1); border-radius: 10px; opacity: 1; }
+    40%  { transform: scale(1.25, 0.7); border-radius: 50%; opacity: 0.9; }
+    70%  { transform: scale(0.7, 1.3) translateY(15px); border-radius: 50%; opacity: 0.5; }
+    100% { transform: scale(0.3, 0.5) translateY(40px); border-radius: 50%; opacity: 0; }
+  }
+
+  body[data-material="paper"] .cell.clearing { animation: paperDissolve 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+  @keyframes paperDissolve {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+    50%  { transform: translateY(-15px) rotate(-15deg) scale(0.9); opacity: 0.9; }
+    100% { transform: translateY(-60px) rotate(-45deg) scale(0.4); opacity: 0; }
+  }
+
+  body[data-material="stone"] .cell.clearing { animation: stoneDissolve 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+  @keyframes stoneDissolve {
+    0%   { transform: scale(1) translate(0, 0); opacity: 1; }
+    15%  { transform: scale(1.05) translate(2px, -2px); opacity: 1; }
+    30%  { transform: scale(0.95) translate(-2px, 2px); opacity: 1; }
+    50%  { transform: scale(0.9) translate(3px, -1px); opacity: 0.9; }
+    70%  { transform: scale(0.7) translate(-3px, 3px); opacity: 0.6; }
+    100% { transform: scale(0.3) translate(0, 30px); opacity: 0; }
+  }
+
+  body[data-material="glass"] .cell.clearing { animation: glassDissolve 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+  @keyframes glassDissolve {
+    0%   { transform: scale(1) rotate(0deg); opacity: 1; filter: brightness(1); }
+    30%  { transform: scale(1.15) rotate(8deg); opacity: 1; filter: brightness(2.5); }
+    60%  { transform: scale(0.9) rotate(-15deg); opacity: 0.7; filter: brightness(2); }
+    100% { transform: scale(0.2) rotate(45deg); opacity: 0; filter: brightness(3); }
+  }
+
+  body[data-material="fabric"] .cell.clearing { animation: fabricDissolve 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+  @keyframes fabricDissolve {
+    0%   { transform: scale(1) skewX(0deg); opacity: 1; }
+    30%  { transform: scale(1.05) skewX(5deg); opacity: 0.9; }
+    60%  { transform: scale(0.85) skewX(-10deg) translateY(-10px); opacity: 0.5; }
+    100% { transform: scale(0.3) skewX(20deg) translateY(-30px); opacity: 0; }
+  }
+
+  body[data-material="neon"] .cell.clearing { animation: neonDissolve 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+  @keyframes neonDissolve {
+    0%   { transform: scale(1); opacity: 1; filter: brightness(1.35); }
+    20%  { transform: scale(1.5); opacity: 1; filter: brightness(5); }
+    40%  { transform: scale(0.3); opacity: 1; filter: brightness(8); }
+    100% { transform: scale(3); opacity: 0; filter: brightness(5); }
+  }
+
+  body[data-material="crystal"] .cell.clearing { animation: crystalDissolve 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+  @keyframes crystalDissolve {
+    0%   { transform: scale(1) rotate(0deg); opacity: 1; }
+    40%  { transform: scale(1.15) rotate(3deg); opacity: 1; clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%); }
+    70%  { transform: scale(0.8) rotate(-5deg); opacity: 0.6; clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
+    100% { transform: scale(0.3); opacity: 0; clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
+  }
+
+  body[data-material="wood"] .cell.clearing { animation: woodDissolve 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+  @keyframes woodDissolve {
+    0%   { transform: scale(1) rotate(0deg); opacity: 1; }
+    25%  { transform: scale(1.05) rotate(-8deg); opacity: 1; }
+    60%  { transform: scale(0.85) rotate(15deg) translateY(10px); opacity: 0.6; }
+    100% { transform: scale(0.3) rotate(45deg) translateY(40px); opacity: 0; }
+  }
+
+  body[data-material="bubble"] .cell.clearing { animation: bubbleDissolve 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+  @keyframes bubbleDissolve {
+    0%   { transform: scale(1); opacity: 0.78; }
+    30%  { transform: scale(1.4); opacity: 1; filter: brightness(1.6); }
+    60%  { transform: scale(0.7); opacity: 0.5; }
+    100% { transform: scale(1.8); opacity: 0; }
+  }
+
+  body[data-material="magic"] .cell.clearing { animation: magicDissolve 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+  @keyframes magicDissolve {
+    0%   { transform: scale(1) rotate(0deg); opacity: 1; }
+    30%  { transform: scale(1.3) rotate(20deg); opacity: 1; filter: brightness(2); }
+    60%  { transform: scale(1.6) rotate(-15deg); opacity: 0.6; filter: brightness(3); }
+    100% { transform: scale(0.5) rotate(90deg); opacity: 0; filter: brightness(2); }
+  }
+
+  /* ===== ФИГУРЫ В СЛОТАХ ===== */
+  .pieces {
+    display: flex; justify-content: space-around; align-items: center;
+    width: 100%; gap: 8px; flex: 1; max-height: 140px; padding: 4px 0;
+  }
+  .piece-slot {
+    flex: 1;
+    display: flex; justify-content: center; align-items: center;
+    border-radius: 20px;
+    height: 100%; min-height: 92px; max-height: 124px;
+    cursor: grab;
+    transition: background 0.25s, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s;
+    touch-action: none; padding: 8px;
+    background:
+      linear-gradient(180deg,
+        rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.08) 15%,
+        rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.06) 85%,
+        rgba(255,255,255,0.12) 100%),
+      var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-top-color: var(--glass-highlight);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5), 0 2px 6px rgba(0,0,0,0.35), inset 0 1.5px 0 rgba(255,255,255,0.75);
+    position: relative; overflow: hidden;
+    animation: pieceAppear 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  }
+  .piece-slot:nth-child(1) { animation-delay: 0s; }
+  .piece-slot:nth-child(2) { animation-delay: 0.08s; }
+  .piece-slot:nth-child(3) { animation-delay: 0.16s; }
+  @keyframes pieceAppear {
+    0% { transform: scale(0.6) translateY(20px); opacity: 0; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+  }
+  .piece-slot.empty { opacity: 0.15; background: transparent; border-color: transparent; box-shadow: none; }
+  .piece-slot.dragging {
+    opacity: 0.35; transform: scale(0.88);
+    transition: opacity 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .piece-slot.dragging .piece-grid { opacity: 0.5; }
+  .piece-slot.returning {
+    opacity: 0.35; transform: scale(0.88);
+    transition: opacity 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .piece-slot.tutorial-highlight {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent), 0 0 24px var(--accent), 0 8px 24px rgba(0,0,0,0.5);
+    animation: tutorialPulse 1.4s ease-in-out infinite;
+  }
+  @keyframes tutorialPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+  .piece-grid { display: grid; gap: 2px; pointer-events: none; position: relative; z-index: 4; }
+  .piece-cell {
+    width: 18px; height: 18px; border-radius: 5px;
+    box-shadow: inset 0 -2px 0 rgba(0,0,0,0.28), inset 0 2px 0 rgba(255,255,255,0.35);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ФИКС: пустые клетки в слотах — полностью невидимы! */
+  .piece-cell.empty {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    filter: none !important;
+    border-radius: 0 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
+
+  /* Стили материалов только для НЕ пустых клеток */
+  body[data-material="stone"] .piece-cell:not(.empty) { filter: saturate(0.5) brightness(0.85); border-radius: 3px; }
+  body[data-material="glass"] .piece-cell:not(.empty) { filter: brightness(1.15); opacity: 0.85; }
+  body[data-material="paper"] .piece-cell:not(.empty) { border-radius: 2px; filter: saturate(0.85); }
+  body[data-material="neon"] .piece-cell:not(.empty) { box-shadow: 0 0 8px currentColor; filter: brightness(1.3); }
+  body[data-material="crystal"] .piece-cell:not(.empty) { border-radius: 2px; }
+  body[data-material="wood"] .piece-cell:not(.empty) { filter: sepia(0.3) brightness(0.95); border-radius: 3px; }
+  body[data-material="bubble"] .piece-cell:not(.empty) { border-radius: 50%; opacity: 0.8; }
+  body[data-material="magic"] .piece-cell:not(.empty) { box-shadow: 0 0 10px rgba(191,90,242,0.6); }
+  body[data-material="fabric"] .piece-cell:not(.empty) { border-radius: 9px; }
+  body[data-material="jelly"] .piece-cell:not(.empty) { border-radius: 8px; }
+
+  /* ===== ПРИЗРАК ===== */
+  .drag-ghost {
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    display: grid; opacity: 0.97;
+    will-change: transform, opacity;
+    transform-origin: center center;
+  }
+  .drag-ghost .ghost-cell {
+    border-radius: 7px;
+    box-shadow: inset 0 -2px 0 rgba(0,0,0,0.3), inset 0 2px 0 rgba(255,255,255,0.35);
+    width: 100%; height: 100%; min-width: 1px; min-height: 1px;
+    box-sizing: border-box; position: relative;
+    transform-origin: center center; will-change: transform;
+    overflow: hidden;
+  }
+
+  /* ФИКС: пустые клетки призрака — полностью невидимы! */
+  .drag-ghost .ghost-cell.empty {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    filter: none !important;
+    border-radius: 0 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
+
+  /* Стили призрака — ТОЛЬКО для непустых клеток! */
+  body[data-material="jelly"] .drag-ghost .ghost-cell:not(.empty) { border-radius: 10px; box-shadow: inset 0 -3px 0 rgba(0,0,0,0.25), inset 0 3px 0 rgba(255,255,255,0.55), 0 4px 14px rgba(0,0,0,0.3); }
+  body[data-material="paper"] .drag-ghost .ghost-cell:not(.empty) { border-radius: 2px; filter: saturate(0.85); }
+  body[data-material="stone"] .drag-ghost .ghost-cell:not(.empty) { border-radius: 4px; filter: saturate(0.5) brightness(0.85); }
+  body[data-material="glass"] .drag-ghost .ghost-cell:not(.empty) { border-radius: 5px; opacity: 0.85; filter: brightness(1.15); }
+  body[data-material="fabric"] .drag-ghost .ghost-cell:not(.empty) { border-radius: 12px; }
+  body[data-material="neon"] .drag-ghost .ghost-cell:not(.empty) { border-radius: 6px; box-shadow: 0 0 10px currentColor; filter: brightness(1.35); }
+  body[data-material="crystal"] .drag-ghost .ghost-cell:not(.empty) { border-radius: 2px; }
+  body[data-material="wood"] .drag-ghost .ghost-cell:not(.empty) { border-radius: 4px; filter: sepia(0.35) brightness(0.95); }
+  body[data-material="bubble"] .drag-ghost .ghost-cell:not(.empty) { border-radius: 50%; opacity: 0.8; }
+  body[data-material="magic"] .drag-ghost .ghost-cell:not(.empty) { border-radius: 8px; box-shadow: 0 0 12px rgba(191,90,242,0.6); }
+
+  .drag-shadow {
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0.4) 0%, transparent 70%);
+    border-radius: 50%; will-change: transform, opacity; transform-origin: center center;
+  }
+
+  .particle-pool { position: fixed; inset: 0; pointer-events: none; z-index: 900; overflow: hidden; }
+  .particle { position: absolute; border-radius: 50%; will-change: transform, opacity; pointer-events: none; top: 0; left: 0; }
+
+  .combo-popup {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0);
+    font-size: 42px; font-weight: 900; color: var(--accent);
+    text-shadow: 0 0 30px var(--accent), 0 0 60px var(--accent), 0 4px 16px rgba(0,0,0,0.8);
+    pointer-events: none; opacity: 0; z-index: 50; white-space: nowrap; letter-spacing: -1px;
+  }
+  .combo-popup.show { animation: comboPop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+  @keyframes comboPop {
+    0%   { transform: translate(-50%, -50%) scale(0.2) rotate(-15deg); opacity: 0; }
+    20%  { transform: translate(-50%, -50%) scale(1.3) rotate(5deg); opacity: 1; }
+    40%  { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+    80%  { transform: translate(-50%, -60%) scale(1); opacity: 1; }
+    100% { transform: translate(-50%, -130%) scale(0.85); opacity: 0; }
+  }
+
+  .progress-bar {
+    position: absolute; bottom: -10px; left: 8px; right: 8px;
+    height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--success), var(--accent));
+    border-radius: 2px; transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .combo-indicator {
+    position: absolute; top: -32px; left: 50%; transform: translateX(-50%) scale(0);
+    font-size: 14px; font-weight: 800; color: var(--accent);
+    text-shadow: 0 0 12px var(--accent); opacity: 0;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s;
+    white-space: nowrap; pointer-events: none; z-index: 60;
+  }
+  .combo-indicator.active { transform: translateX(-50%) scale(1); opacity: 1; }
+  .combo-indicator .multiplier { font-size: 18px; color: var(--success); }
+
+  .game-over-overlay {
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0.85); border-radius: 26px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; color: #fff; z-index: 100;
+    opacity: 0; pointer-events: none; transition: opacity 0.4s; padding: 20px;
+  }
+  .game-over-overlay.show { opacity: 1; pointer-events: all; }
+  .game-over-overlay h2 { font-size: 26px; color: var(--danger); text-align: center; animation: gameOverPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  @keyframes gameOverPop { 0% { transform: scale(0.6); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  .final-score { font-size: 15px; opacity: 0.85; }
+  .final-score span { color: var(--accent); font-weight: 800; font-size: 22px; }
+  .stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    width: 100%; max-width: 220px; padding: 12px;
+    background: rgba(255,255,255,0.06); border-radius: 14px;
+    font-size: 12px; margin-top: 8px;
+  }
+  .stat-item { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .stat-label { font-size: 10px; opacity: 0.6; text-transform: uppercase; letter-spacing: 0.5px; }
+  .stat-value { font-size: 16px; font-weight: 700; color: var(--accent); }
+  .restart-btn {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    border: none; padding: 14px 36px; border-radius: 18px;
+    font-size: 16px; font-weight: 800; color: #1a1a2e; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(255,214,10,0.4), inset 0 2px 0 rgba(255,255,255,0.5);
+    touch-action: manipulation; transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .restart-btn:active { transform: scale(0.92); }
+
+  .tutorial-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 500; padding: 20px;
+    opacity: 0; pointer-events: none; transition: opacity 0.35s;
+  }
+  .tutorial-overlay.show { opacity: 1; pointer-events: all; }
+  .tutorial-card {
+    border-radius: 28px; padding: 32px 26px 24px;
+    max-width: 350px; width: 100%; text-align: center;
+    background:
+      linear-gradient(180deg,
+        rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.08) 15%,
+        rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.06) 85%,
+        rgba(255,255,255,0.12) 100%),
+      rgba(20,20,30,0.9);
+    border: 1px solid rgba(255,255,255,0.28);
+    border-top-color: rgba(255,255,255,0.55);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.7), inset 0 2px 0 rgba(255,255,255,0.75);
+    animation: cardPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative; overflow: hidden;
+  }
+  @keyframes cardPop { 0% { transform: scale(0.8) translateY(20px); opacity: 0; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
+  .tutorial-icon { font-size: 56px; margin-bottom: 10px; display: block; position: relative; z-index: 4; }
+  .tutorial-title { color: var(--accent); font-size: 22px; font-weight: 800; margin-bottom: 12px; position: relative; z-index: 4; }
+  .tutorial-text { color: var(--text); font-size: 15px; line-height: 1.55; margin-bottom: 20px; opacity: 0.95; position: relative; z-index: 4; }
+  .tutorial-text b { color: var(--success); font-weight: 700; }
+  .tutorial-dots { display: flex; justify-content: center; gap: 7px; margin-bottom: 20px; position: relative; z-index: 4; }
+  .tutorial-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.25); transition: background 0.3s, transform 0.3s; }
+  .tutorial-dot.active { background: var(--accent); transform: scale(1.5); }
+  .tutorial-buttons { display: flex; gap: 10px; position: relative; z-index: 4; }
+  .tutorial-btn {
+    flex: 1; padding: 14px 18px; border-radius: 16px;
+    font-size: 15px; font-weight: 700; cursor: pointer; border: none;
+    touch-action: manipulation; transition: transform 0.2s;
+  }
+  .tutorial-btn:active { transform: scale(0.93); }
+  .tutorial-btn.next { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #1a1a2e; }
+  .tutorial-btn.skip { background: rgba(255,255,255,0.1); color: var(--text-2); border: 1px solid rgba(255,255,255,0.25); flex: 0 0 auto; padding: 14px 20px; }
+
+  .theme-panel, .material-panel {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 600; padding: 20px;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .theme-panel.show, .material-panel.show { opacity: 1; pointer-events: all; }
+  .theme-card, .material-card {
+    border-radius: 28px; padding: 24px 20px 20px;
+    max-width: 360px; width: 100%; max-height: 85vh; overflow-y: auto;
+    background:
+      linear-gradient(180deg,
+        rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.08) 15%,
+        rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.06) 85%,
+        rgba(255,255,255,0.12) 100%),
+      rgba(20,20,30,0.9);
+    border: 1px solid rgba(255,255,255,0.28);
+    border-top-color: rgba(255,255,255,0.55);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.7), inset 0 2px 0 rgba(255,255,255,0.75);
+    animation: cardPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+  }
+  .theme-card h3, .material-card h3 { color: var(--text); font-size: 20px; margin-bottom: 16px; text-align: center; font-weight: 800; position: relative; z-index: 4; }
+  .theme-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; position: relative; z-index: 4; }
+  .theme-option {
+    padding: 10px 6px; border-radius: 16px; border: 2px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.06); color: var(--text); font-size: 11px; font-weight: 700;
+    cursor: pointer; text-align: center; transition: transform 0.25s, border-color 0.25s;
+    touch-action: manipulation; display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative;
+  }
+  .theme-option:active { transform: scale(0.92); }
+  .theme-option.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 16px var(--accent); transform: scale(1.04); }
+  .theme-preview { width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.3); }
+  .theme-preview.dark { background: linear-gradient(135deg, #1a1a2e, #0f3460); }
+  .theme-preview.light { background: linear-gradient(135deg, #f2f2f7, #b8cce4); }
+  .theme-preview.neon { background: linear-gradient(135deg, #00ffff, #ff00ff); }
+  .theme-preview.cyberpunk { background: linear-gradient(135deg, #f7e600, #ff2a6d); }
+  .theme-preview.retro { background: linear-gradient(135deg, #ffc93c, #ff6b35); }
+  .theme-preview.custom { background: conic-gradient(from 0deg, #ff4757, #ffa502, #2ed573, #1e90ff, #a55eea, #ff4757); }
+
+  .custom-colors { display: none; flex-direction: column; gap: 10px; padding: 14px; background: rgba(255,255,255,0.06); border-radius: 16px; margin-bottom: 16px; position: relative; z-index: 4; }
+  .custom-colors.show { display: flex; }
+  .color-row { display: flex; align-items: center; justify-content: space-between; color: var(--text); font-size: 13px; font-weight: 600; }
+  .color-input { width: 50px; height: 32px; border: none; border-radius: 10px; cursor: pointer; background: transparent; -webkit-appearance: none; }
+  .color-input::-webkit-color-swatch-wrapper { padding: 0; }
+  .color-input::-webkit-color-swatch { border: 2px solid rgba(255,255,255,0.25); border-radius: 10px; }
+
+  .theme-close-btn, .material-close-btn {
+    width: 100%; padding: 14px; border-radius: 16px; border: none;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #1a1a2e; font-size: 16px; font-weight: 800;
+    cursor: pointer; touch-action: manipulation; transition: transform 0.2s; position: relative; z-index: 4;
+  }
+  .theme-close-btn:active, .material-close-btn:active { transform: scale(0.95); }
+
+  .material-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 16px; position: relative; z-index: 4; }
+  .material-option {
+    padding: 12px 10px; border-radius: 16px; border: 2px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.06); color: var(--text); font-size: 12px; font-weight: 700;
+    cursor: pointer; text-align: left; transition: transform 0.25s, border-color 0.25s;
+    touch-action: manipulation; display: flex; flex-direction: column; gap: 4px; position: relative; overflow: hidden;
+  }
+  .material-option:active { transform: scale(0.95); }
+  .material-option.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 16px var(--accent); }
+  .material-option .mat-icon { font-size: 22px; line-height: 1; }
+  .material-option .mat-name { font-size: 13px; font-weight: 800; }
+  .material-option .mat-desc { font-size: 10px; opacity: 0.65; font-weight: 500; }
+
+  .sound-toggle.off { opacity: 0.45; }
+
+  .achievement-toast {
+    position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px);
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #1a1a2e; padding: 12px 20px; border-radius: 16px; font-size: 14px; font-weight: 700;
+    box-shadow: 0 8px 24px rgba(255,214,10,0.5); z-index: 800;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s;
+    opacity: 0; pointer-events: none; display: flex; align-items: center; gap: 8px; max-width: 90%;
+  }
+  .achievement-toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+  .achievement-toast .icon { font-size: 22px; }
+  .achievement-toast .text { display: flex; flex-direction: column; gap: 2px; }
+  .achievement-toast .title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.7; }
+  .achievement-toast .desc { font-size: 14px; }
+
+  #errorBox {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    background: #ff3b30; color: #fff; padding: 16px; border-radius: 12px;
+    font-family: monospace; font-size: 12px; z-index: 9999;
+    max-width: 90%; display: none; white-space: pre-wrap; word-break: break-all;
+  }
+</style>
+</head>
+<body data-theme="dark" data-material="jelly">
+
+<div class="aurora-bg">
+  <div class="aurora-blob"></div>
+  <div class="aurora-blob"></div>
+  <div class="aurora-blob"></div>
+  <div class="aurora-blob"></div>
+  <div class="aurora-blob"></div>
+</div>
+
+<div class="game-container">
+  <div class="header">
+    <div class="score-box" id="scoreBox">
+      <div class="score-label">Счёт</div>
+      <div class="score-value" id="score">0</div>
+    </div>
+    <div class="score-box">
+      <div class="score-label">Рекорд</div>
+      <div class="best-value" id="best">0</div>
+    </div>
+    <div class="top-controls">
+      <button class="icon-btn" id="materialBtn" aria-label="Материалы">🧵</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Темы">🎨</button>
+      <button class="icon-btn sound-toggle" id="soundBtn" aria-label="Звук">🔊</button>
+    </div>
+  </div>
+
+  <div class="board-wrapper">
+    <div class="board" id="board"></div>
+    <div class="combo-popup" id="comboPopup"></div>
+    <div class="combo-indicator" id="comboIndicator">
+      Комбо <span class="multiplier" id="comboMultiplier">×1</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="game-over-overlay" id="gameOver">
+      <h2>Игра окончена</h2>
+      <div class="final-score">Счёт: <span id="finalScore">0</span></div>
+      <div class="stats" id="stats">
+        <div class="stat-item"><div class="stat-label">Линий</div><div class="stat-value" id="statLines">0</div></div>
+        <div class="stat-item"><div class="stat-label">Макс. комбо</div><div class="stat-value" id="statCombo">×1</div></div>
+        <div class="stat-item"><div class="stat-label">Ходов</div><div class="stat-value" id="statMoves">0</div></div>
+        <div class="stat-item"><div class="stat-label">Дней</div><div class="stat-value" id="statDays">1</div></div>
+      </div>
+      <button class="restart-btn" id="restartBtn">Играть снова</button>
+    </div>
+  </div>
+
+  <div class="pieces" id="pieces"></div>
+</div>
+
+<div class="particle-pool" id="particlePool"></div>
+
+<div class="achievement-toast" id="achievementToast">
+  <div class="icon" id="achIcon">🏆</div>
+  <div class="text">
+    <div class="title">Достижение</div>
+    <div class="desc" id="achDesc">Достижение получено!</div>
+  </div>
+</div>
+
+<div class="tutorial-overlay" id="tutorialOverlay">
+  <div class="tutorial-card">
+    <span class="tutorial-icon" id="tutorialIcon">👆</span>
+    <div class="tutorial-title" id="tutorialTitle">Как играть</div>
+    <div class="tutorial-text" id="tutorialText"></div>
+    <div class="tutorial-dots" id="tutorialDots"></div>
+    <div class="tutorial-buttons">
+      <button class="tutorial-btn skip" id="tutorialSkip">Пропустить</button>
+      <button class="tutorial-btn next" id="tutorialNext">Далее</button>
+    </div>
+  </div>
+</div>
+
+<div class="theme-panel" id="themePanel">
+  <div class="theme-card">
+    <h3>Тема</h3>
+    <div class="theme-options" id="themeOptions">
+      <button class="theme-option active" data-theme="dark"><div class="theme-preview dark"></div><span>Тёмная</span></button>
+      <button class="theme-option" data-theme="light"><div class="theme-preview light"></div><span>Светлая</span></button>
+      <button class="theme-option" data-theme="custom"><div class="theme-preview custom"></div><span>Своя</span></button>
+      <button class="theme-option" data-theme="neon"><div class="theme-preview neon"></div><span>Neon</span></button>
+      <button class="theme-option" data-theme="cyberpunk"><div class="theme-preview cyberpunk"></div><span>Cyberpunk</span></button>
+      <button class="theme-option" data-theme="retro"><div class="theme-preview retro"></div><span>Retro</span></button>
+    </div>
+    <div class="custom-colors" id="customColors">
+      <div class="color-row"><span>Фон</span><input type="color" class="color-input" id="cBg" value="#050508"></div>
+      <div class="color-row"><span>Акцент</span><input type="color" class="color-input" id="cAccent" value="#ffd60a"></div>
+    </div>
+    <button class="theme-close-btn" id="themeCloseBtn">Готово</button>
+  </div>
+</div>
+
+<div class="material-panel" id="materialPanel">
+  <div class="material-card">
+    <h3>🧵 Материал</h3>
+    <div class="material-grid" id="materialGrid"></div>
+    <button class="material-close-btn" id="materialCloseBtn">Готово</button>
+  </div>
+</div>
+
+<div id="errorBox"></div>
+
+<script>
+window.addEventListener('error', function(e) {
+  var box = document.getElementById('errorBox');
+  box.style.display = 'block';
+  box.textContent = 'ОШИБКА: ' + e.message + '\n' + (e.filename || '') + ':' + e.lineno;
+});
+
+(function() {
+  'use strict';
+
+  const SIZE = 8;
+  const COLORS = ['#ff453a', '#ff9f0a', '#ffd60a', '#30d158', '#0a84ff', '#5ac8fa', '#bf5af2', '#ff375f'];
+  const SHAPES = [
+    [[1]], [[1,1]], [[1],[1]],
+    [[1,1,1]], [[1],[1],[1]],
+    [[1,1,1,1]], [[1],[1],[1],[1]],
+    [[1,1,1,1,1]], [[1],[1],[1],[1],[1]],
+    [[1,1],[1,1]],
+    [[1,1,1],[1,1,1],[1,1,1]],
+    [[1,0],[1,1]], [[0,1],[1,1]], [[1,1],[1,0]], [[1,1],[0,1]],
+    [[1,0,0],[1,1,1]], [[0,0,1],[1,1,1]],
+    [[1,1,1],[1,0,0]], [[1,1,1],[0,0,1]],
+    [[0,1,0],[1,1,1]], [[1,1,1],[0,1,0]],
+    [[1,0],[1,0],[1,1]], [[0,1],[0,1],[1,1]],
+    [[1,1],[1,0],[1,0]], [[1,1],[0,1],[0,1]]
+  ];
+
+  const MATERIALS = [
+    {
+      id: 'jelly', icon: '💧', name: 'Желе', desc: 'Тает и капает',
+      physics: { lerp: 0.32, stretch: 1.5, wobble: 1.5, pickupScaleX: 0.7, pickupScaleY: 0.7, pickupOvershoot: 1.25, returnDuration: 480, returnBounce: 0.06, soundFreq: 520 },
+      dissolveDuration: 700, particleType: 'drops', particleCount: 5
+    },
+    {
+      id: 'paper', icon: '📃', name: 'Бумага', desc: 'Рвётся и улетает',
+      physics: { lerp: 0.5, stretch: 0.6, wobble: 0.7, pickupScaleX: 0.85, pickupScaleY: 0.7, pickupOvershoot: 1.08, returnDuration: 320, returnBounce: 0.03, soundFreq: 780 },
+      dissolveDuration: 700, particleType: 'scraps', particleCount: 4
+    },
+    {
+      id: 'stone', icon: '🪨', name: 'Камень', desc: 'Осыпается с тряской',
+      physics: { lerp: 0.18, stretch: 0.3, wobble: 0, pickupScaleX: 0.95, pickupScaleY: 0.8, pickupOvershoot: 1.02, returnDuration: 600, returnBounce: 0.02, soundFreq: 180 },
+      dissolveDuration: 800, particleType: 'shards', particleCount: 6
+    },
+    {
+      id: 'glass', icon: '🧊', name: 'Стекло', desc: 'Разбивается на осколки',
+      physics: { lerp: 0.35, stretch: 0.4, wobble: 0.5, pickupScaleX: 0.8, pickupScaleY: 0.85, pickupOvershoot: 1.1, returnDuration: 400, returnBounce: 0.04, soundFreq: 1200 },
+      dissolveDuration: 600, particleType: 'sparkles', particleCount: 8
+    },
+    {
+      id: 'fabric', icon: '🧵', name: 'Ткань', desc: 'Осыпается нитками',
+      physics: { lerp: 0.3, stretch: 0.9, wobble: 1.2, pickupScaleX: 0.75, pickupScaleY: 0.8, pickupOvershoot: 1.12, returnDuration: 500, returnBounce: 0.05, soundFreq: 400 },
+      dissolveDuration: 800, particleType: 'threads', particleCount: 5
+    },
+    {
+      id: 'neon', icon: '✨', name: 'Неон', desc: 'Вспышка и лазер',
+      physics: { lerp: 0.42, stretch: 0.8, wobble: 0.6, pickupScaleX: 0.8, pickupScaleY: 0.8, pickupOvershoot: 1.15, returnDuration: 380, returnBounce: 0.05, soundFreq: 980 },
+      dissolveDuration: 500, particleType: 'lasers', particleCount: 6
+    },
+    {
+      id: 'crystal', icon: '💎', name: 'Кристалл', desc: 'Раскалывается пополам',
+      physics: { lerp: 0.4, stretch: 0.3, wobble: 0.4, pickupScaleX: 0.85, pickupScaleY: 0.85, pickupOvershoot: 1.08, returnDuration: 420, returnBounce: 0.04, soundFreq: 1500 },
+      dissolveDuration: 650, particleType: 'sparkles', particleCount: 7
+    },
+    {
+      id: 'wood', icon: '🪵', name: 'Дерево', desc: 'Рубится на щепки',
+      physics: { lerp: 0.22, stretch: 0.4, wobble: 0.3, pickupScaleX: 0.92, pickupScaleY: 0.88, pickupOvershoot: 1.04, returnDuration: 550, returnBounce: 0.02, soundFreq: 240 },
+      dissolveDuration: 700, particleType: 'shards', particleCount: 5
+    },
+    {
+      id: 'bubble', icon: '🫧', name: 'Пузырь', desc: 'Лопается с брызгами',
+      physics: { lerp: 0.28, stretch: 1.3, wobble: 1.4, pickupScaleX: 0.65, pickupScaleY: 0.65, pickupOvershoot: 1.2, returnDuration: 520, returnBounce: 0.08, soundFreq: 620 },
+      dissolveDuration: 550, particleType: 'bubbles', particleCount: 6
+    },
+    {
+      id: 'magic', icon: '🔮', name: 'Магия', desc: 'Взрывается искрами',
+      physics: { lerp: 0.3, stretch: 1.0, wobble: 1.0, pickupScaleX: 0.75, pickupScaleY: 0.75, pickupOvershoot: 1.18, returnDuration: 450, returnBounce: 0.07, soundFreq: 880 },
+      dissolveDuration: 650, particleType: 'sparks', particleCount: 8
+    }
+  ];
+
+  let currentMaterialObj = MATERIALS[0];
+
+  const TUTORIAL_STEPS = [
+    { icon: '👆', title: 'Перетащи фигуру', text: 'Возьми фигуру внизу и <b>перетащи её на поле</b>. Куда отпустишь палец — там она окажется.' },
+    { icon: '💥', title: 'Собери линию', text: 'Заполни <b>всю строку или столбец</b> — они разрушатся. Каждый материал разрушается по-своему!' },
+    { icon: '⚡', title: 'Комбо-цепочка', text: 'Убирай линии <b>подряд</b> — множитель растёт! ×2, ×3, ×4... Не убираешь ход — сбрасывается.' },
+    { icon: '🧵', title: 'Материалы', text: 'Нажми 🧵 вверху — выбери <b>материал</b>. Желе тает, бумага рвётся, камень осыпается, стекло разбивается...' }
+  ];
+
+  const ACHIEVEMENTS = [
+    { id: 'first-line', icon: '🎯', title: 'Первый шаг', desc: 'Убери первую линию', check: (s) => s.lines >= 1 },
+    { id: 'combo-2', icon: '⚡', title: 'Комбо', desc: 'Сделай комбо ×2', check: (s) => s.maxCombo >= 2 },
+    { id: 'combo-5', icon: '🌪️', title: 'Вихрь', desc: 'Сделай комбо ×5', check: (s) => s.maxCombo >= 5 },
+    { id: 'score-1k', icon: '💎', title: 'Тысячник', desc: 'Набери 1000 очков', check: (s) => s.score >= 1000 },
+    { id: 'score-5k', icon: '👑', title: 'Король', desc: 'Набери 5000 очков', check: (s) => s.score >= 5000 },
+    { id: 'lines-50', icon: '🏆', title: 'Мастер линий', desc: 'Убери 50 линий', check: (s) => s.lines >= 50 }
+  ];
+
+  let board = [];
+  let pieces = [];
+  let score = 0;
+  let best = 0;
+  let gameOver = false;
+  let dragState = null;
+  let boardMetrics = { cellSize: 0, left: 0, top: 0, gap: 3, pad: 8 };
+  let tutorialStep = 0;
+  let tutorialActive = false;
+  let clearTimeoutId = null;
+  let shadowEl = null;
+
+  let ghostTargetX = 0, ghostTargetY = 0;
+  let ghostCurrentX = 0, ghostCurrentY = 0;
+  let ghostSmoothRAF = null;
+  let shadowTargetX = 0, shadowTargetY = 0;
+  let shadowCurrentX = 0, shadowCurrentY = 0;
+  let lastGhostT = 0;
+  let ghostVelX = 0, ghostVelY = 0;
+  let ghostStartTime = 0;
+
+  let linesCleared = 0, movesCount = 0, comboStreak = 0, maxCombo = 0, daysPlayed = 1;
+
+  const $ = id => document.getElementById(id);
+  const boardEl = $('board');
+  const piecesEl = $('pieces');
+  const scoreEl = $('score');
+  const bestEl = $('best');
+  const scoreBox = $('scoreBox');
+  const comboPopup = $('comboPopup');
+  const comboIndicator = $('comboIndicator');
+  const comboMultiplier = $('comboMultiplier');
+  const gameOverOverlay = $('gameOver');
+  const finalScoreEl = $('finalScore');
+  const progressFill = $('progressFill');
+  const particlePool = $('particlePool');
+  const tutorialOverlay = $('tutorialOverlay');
+  const tutorialIcon = $('tutorialIcon');
+  const tutorialTitle = $('tutorialTitle');
+  const tutorialText = $('tutorialText');
+  const tutorialDots = $('tutorialDots');
+  const tutorialNext = $('tutorialNext');
+  const tutorialSkip = $('tutorialSkip');
+  const themePanel = $('themePanel');
+  const themeCloseBtn = $('themeCloseBtn');
+  const customColors = $('customColors');
+  const themeOptions = document.querySelectorAll('.theme-option');
+  const materialPanel = $('materialPanel');
+  const materialCloseBtn = $('materialCloseBtn');
+  const materialGrid = $('materialGrid');
+  const soundBtn = $('soundBtn');
+  const achievementToast = $('achievementToast');
+  const achIcon = $('achIcon');
+  const achDesc = $('achDesc');
+
+  /* ===== ЗВУК ===== */
+  let audioCtx = null;
+  let soundEnabled = true;
+  try { soundEnabled = localStorage.getItem('bb_sound') !== '0'; } catch(e) {}
+  soundBtn.classList.toggle('off', !soundEnabled);
+  soundBtn.textContent = soundEnabled ? '🔊' : '🔇';
+
+  function initAudio() {
+    if (!audioCtx) {
+      try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+      catch(e) { audioCtx = null; }
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function playTone(freq, dur, type, vol, delay) {
+    if (!soundEnabled || !audioCtx) return;
+    try {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime + (delay || 0));
+      gain.gain.setValueAtTime(vol || 0.1, audioCtx.currentTime + (delay || 0));
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (delay || 0) + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(audioCtx.currentTime + (delay || 0));
+      osc.stop(audioCtx.currentTime + (delay || 0) + dur);
+    } catch(e) {}
+  }
+
+  function playPlaceSound() {
+    const freq = currentMaterialObj.physics.soundFreq;
+    playTone(freq, 0.08, 'sine', 0.12);
+    playTone(freq * 1.5, 0.06, 'triangle', 0.06, 0.02);
+  }
+  function playClearSound(lines, combo) {
+    const base = 523;
+    const mult = 1 + (combo || 0) * 0.1;
+    for (let i = 0; i < Math.min(lines, 4); i++) {
+      playTone(base * Math.pow(1.26, i) * mult, 0.14, 'triangle', 0.13, i * 55);
+    }
+  }
+  function playComboSound(combo) {
+    const base = 523;
+    for (let i = 0; i < Math.min(combo, 5); i++) {
+      playTone(base * Math.pow(1.4, i), 0.1, 'sine', 0.1, i * 40);
+    }
+  }
+  function playGameOverSound() {
+    playTone(330, 0.25, 'sawtooth', 0.08);
+    playTone(220, 0.35, 'sawtooth', 0.08, 0.14);
+    playTone(165, 0.6, 'sawtooth', 0.08, 0.28);
+  }
+  function playTapSound() { playTone(880, 0.04, 'sine', 0.04); }
+  function playAchievementSound() {
+    playTone(523, 0.1, 'sine', 0.1);
+    playTone(659, 0.1, 'sine', 0.1, 0.1);
+    playTone(784, 0.15, 'sine', 0.1, 0.2);
+    playTone(1047, 0.3, 'sine', 0.12, 0.35);
+  }
+
+  function vibrate(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch(e) {} }
+
+  /* ===== ХРАНИЛИЩЕ ===== */
+  function loadBest() { try { return +localStorage.getItem('bb_best') || 0; } catch(e) { return 0; } }
+  function saveBest(v) { try { localStorage.setItem('bb_best', v); } catch(e) {} }
+  function isTutorialDone() { try { return localStorage.getItem('bb_tut') === '1'; } catch(e) { return false; } }
+  function setTutorialDone() { try { localStorage.setItem('bb_tut', '1'); } catch(e) {} }
+  function loadTheme() { try { return localStorage.getItem('bb_theme') || 'dark'; } catch(e) { return 'dark'; } }
+  function saveTheme(t) { try { localStorage.setItem('bb_theme', t); } catch(e) {} }
+  function loadMaterial() { try { return localStorage.getItem('bb_material') || 'jelly'; } catch(e) { return 'jelly'; } }
+  function saveMaterial(m) { try { localStorage.setItem('bb_material', m); } catch(e) {} }
+  function loadCustomColors() { try { return JSON.parse(localStorage.getItem('bb_colors') || 'null'); } catch(e) { return null; } }
+  function saveCustomColors(c) { try { localStorage.setItem('bb_colors', JSON.stringify(c)); } catch(e) {} }
+  function loadAchievements() { try { return JSON.parse(localStorage.getItem('bb_ach') || '{}'); } catch(e) { return {}; } }
+  function saveAchievements(a) { try { localStorage.setItem('bb_ach', JSON.stringify(a)); } catch(e) {} }
+  function updateDaysPlayed() {
+    try {
+      const last = localStorage.getItem('bb_last_day');
+      const today = new Date().toDateString();
+      if (last !== today) {
+        const days = parseInt(localStorage.getItem('bb_days') || '0') + 1;
+        localStorage.setItem('bb_days', String(days));
+        localStorage.setItem('bb_last_day', today);
+        daysPlayed = days;
+      } else {
+        daysPlayed = parseInt(localStorage.getItem('bb_days') || '1');
+      }
+    } catch(e) { daysPlayed = 1; }
+  }
+
+  /* ===== РАЗМЕР ===== */
+  function sizeBoard() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const size = Math.min(w - 24, h - 240, 420);
+    boardEl.style.width = Math.max(size, 200) + 'px';
+    boardEl.style.height = Math.max(size, 200) + 'px';
+  }
+
+  /* ===== ПОЛЕ ===== */
+  function initBoard() {
+    board = Array.from({ length: SIZE }, () =>
+      Array.from({ length: SIZE }, () => ({ filled: false, color: null }))
+    );
+    const frag = document.createDocumentFragment();
+    for (let r = 0; r < SIZE; r++) {
+      for (let c = 0; c < SIZE; c++) {
+        const cell = document.createElement('div');
+        cell.className = 'cell';
+        cell.addEventListener('pointerdown', onCellTap, { passive: true });
+        frag.appendChild(cell);
+      }
+    }
+    boardEl.innerHTML = '';
+    boardEl.appendChild(frag);
+    updateMetrics();
+    updateProgress();
+  }
+
+  function onCellTap(e) {
+    if (gameOver || dragState) return;
+    const cell = e.currentTarget;
+    cell.classList.remove('ripple');
+    void cell.offsetWidth;
+    cell.classList.add('ripple');
+    setTimeout(() => cell.classList.remove('ripple'), 550);
+    playTapSound();
+    vibrate(5);
+  }
+
+  function renderBoard() {
+    for (let r = 0; r < SIZE; r++) {
+      for (let c = 0; c < SIZE; c++) {
+        const cell = getCellEl(r, c);
+        if (!cell) continue;
+        cell.classList.remove('clearing', 'hint');
+        cell.style.transition = '';
+        cell.style.transform = '';
+        cell.style.opacity = '';
+        const data = board[r][c];
+        if (data.filled) {
+          cell.classList.add('filled');
+          cell.style.background = data.color;
+          cell.style.color = data.color;
+        } else {
+          cell.classList.remove('filled');
+          cell.style.background = '';
+          cell.style.color = '';
+        }
+      }
+    }
+    updateMetrics();
+  }
+
+  function getCellEl(r, c) { return boardEl.children[r * SIZE + c]; }
+
+  function updateMetrics() {
+    const rect = boardEl.getBoundingClientRect();
+    const style = getComputedStyle(boardEl);
+    const pad = parseFloat(style.paddingLeft) || 8;
+    const gap = parseFloat(style.gap) || 3;
+    const innerW = rect.width - pad * 2;
+    const cellSize = (innerW - gap * (SIZE - 1)) / SIZE;
+    boardMetrics.cellSize = cellSize;
+    boardMetrics.left = rect.left;
+    boardMetrics.top = rect.top;
+    boardMetrics.pad = pad;
+    boardMetrics.gap = gap;
+  }
+
+  function updateProgress() {
+    let filled = 0;
+    for (let r = 0; r < SIZE; r++)
+      for (let c = 0; c < SIZE; c++)
+        if (board[r][c].filled) filled++;
+    progressFill.style.width = (filled / (SIZE * SIZE)) * 100 + '%';
+  }
+
+  /* ===== ФИГУРЫ ===== */
+  function randomPiece() {
+    const shape = SHAPES[Math.floor(Math.random() * SHAPES.length)].map(row => row.slice());
+    const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+    return { shape, color, used: false };
+  }
+
+  function generatePieces() {
+    pieces = [randomPiece(), randomPiece(), randomPiece()];
+    renderPieces();
+  }
+
+  function renderPieces() {
+    const frag = document.createDocumentFragment();
+    pieces.forEach((piece, idx) => {
+      const slot = document.createElement('div');
+      slot.className = 'piece-slot' + (piece.used ? ' empty' : '');
+      if (!piece.used) {
+        slot.appendChild(buildPieceElement(piece));
+        slot.addEventListener('pointerdown', e => startDrag(e, idx), { passive: false });
+      }
+      frag.appendChild(slot);
+    });
+    piecesEl.innerHTML = '';
+    piecesEl.appendChild(frag);
+    if (tutorialActive && tutorialStep === 0 && piecesEl.children[0]) {
+      piecesEl.children[0].classList.add('tutorial-highlight');
+    }
+  }
+
+  function buildPieceElement(piece) {
+    const rows = piece.shape.length;
+    const cols = piece.shape[0].length;
+    const grid = document.createElement('div');
+    grid.className = 'piece-grid';
+    grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const cell = document.createElement('div');
+        const isEmpty = !piece.shape[r][c];
+        cell.className = 'piece-cell' + (isEmpty ? ' empty' : '');
+        if (!isEmpty) {
+          cell.style.background = piece.color;
+          cell.style.color = piece.color;
+        }
+        grid.appendChild(cell);
+      }
+    }
+    return grid;
+  }
+
+  /* ===== ОБУЧЕНИЕ ===== */
+  function showTutorialStep(step) {
+    tutorialStep = step;
+    const s = TUTORIAL_STEPS[step];
+    tutorialIcon.textContent = s.icon;
+    tutorialTitle.textContent = s.title;
+    tutorialText.innerHTML = s.text;
+    tutorialDots.innerHTML = '';
+    for (let i = 0; i < TUTORIAL_STEPS.length; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'tutorial-dot' + (i === step ? ' active' : '');
+      tutorialDots.appendChild(dot);
+    }
+    tutorialNext.textContent = (step === TUTORIAL_STEPS.length - 1) ? 'Начать' : 'Далее';
+    const slots = piecesEl.children;
+    for (let j = 0; j < slots.length; j++) slots[j].classList.remove('tutorial-highlight');
+    if (step === 0 && slots[0]) slots[0].classList.add('tutorial-highlight');
+  }
+
+  function startTutorial() {
+    tutorialActive = true;
+    tutorialOverlay.classList.add('show');
+    showTutorialStep(0);
+  }
+
+  function closeTutorial() {
+    tutorialActive = false;
+    tutorialOverlay.classList.remove('show');
+    const slots = piecesEl.children;
+    for (let j = 0; j < slots.length; j++) slots[j].classList.remove('tutorial-highlight');
+    setTutorialDone();
+  }
+
+  /* ===== ЧАСТИЦЫ ===== */
+  function spawnParticle(x, y, color, type, delay) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    let size, dx, dy, dur, easing;
+
+    switch(type) {
+      case 'drops':
+        size = 5 + Math.random() * 5;
+        p.style.borderRadius = '50%';
+        p.style.background = color;
+        p.style.boxShadow = '0 0 6px ' + color;
+        dx = (Math.random() - 0.5) * 40; dy = 40 + Math.random() * 60;
+        dur = 700 + Math.random() * 300; easing = 'cubic-bezier(0.5, 0, 0.75, 0)'; break;
+      case 'scraps':
+        size = 4 + Math.random() * 4;
+        p.style.borderRadius = '2px';
+        p.style.background = color;
+        dx = (Math.random() - 0.5) * 50; dy = -(40 + Math.random() * 70);
+        dur = 800 + Math.random() * 400; easing = 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'; break;
+      case 'shards':
+        size = 4 + Math.random() * 6;
+        p.style.borderRadius = '1px';
+        p.style.background = color;
+        dx = (Math.random() - 0.5) * 60; dy = 30 + Math.random() * 70;
+        dur = 700 + Math.random() * 300; easing = 'cubic-bezier(0.5, 0, 0.75, 0)'; break;
+      case 'sparkles':
+        size = 3 + Math.random() * 5;
+        p.style.borderRadius = '50%';
+        p.style.background = 'radial-gradient(circle, #fff 0%, ' + color + ' 50%, transparent 100%)';
+        p.style.boxShadow = '0 0 8px #fff, 0 0 16px ' + color;
+        dx = (Math.random() - 0.5) * 70; dy = (Math.random() - 0.5) * 70;
+        dur = 500 + Math.random() * 300; easing = 'cubic-bezier(0.34, 1.56, 0.64, 1)'; break;
+      case 'threads':
+        size = 2 + Math.random() * 2;
+        p.style.width = size + 'px';
+        p.style.height = (8 + Math.random() * 8) + 'px';
+        p.style.borderRadius = '1px';
+        p.style.background = color;
+        dx = (Math.random() - 0.5) * 40; dy = 30 + Math.random() * 50;
+        dur = 800 + Math.random() * 300; easing = 'cubic-bezier(0.5, 0, 0.75, 0)'; break;
+      case 'lasers':
+        size = 3;
+        p.style.width = '14px'; p.style.height = '2px';
+        p.style.borderRadius = '1px';
+        p.style.background = color;
+        p.style.boxShadow = '0 0 8px ' + color + ', 0 0 16px ' + color;
+        dx = (Math.random() - 0.5) * 80; dy = (Math.random() - 0.5) * 80;
+        dur = 500 + Math.random() * 200; easing = 'cubic-bezier(0.34, 1.56, 0.64, 1)'; break;
+      case 'bubbles':
+        size = 4 + Math.random() * 6;
+        p.style.borderRadius = '50%';
+        p.style.background = 'radial-gradient(circle at 30% 30%, #fff, ' + color + ' 60%, transparent 100%)';
+        p.style.boxShadow = '0 0 6px ' + color;
+        dx = (Math.random() - 0.5) * 30; dy = -(30 + Math.random() * 70);
+        dur = 600 + Math.random() * 400; easing = 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'; break;
+      case 'sparks':
+        size = 3 + Math.random() * 4;
+        p.style.borderRadius = '50%';
+        p.style.background = color;
+        p.style.boxShadow = '0 0 10px ' + color + ', 0 0 20px ' + color;
+        dx = (Math.random() - 0.5) * 90; dy = (Math.random() - 0.5) * 90;
+        dur = 500 + Math.random() * 400; easing = 'cubic-bezier(0.34, 1.56, 0.64, 1)'; break;
+      default:
+        size = 4; p.style.borderRadius = '50%'; p.style.background = color;
+        dx = (Math.random() - 0.5) * 30; dy = -(40 + Math.random() * 50);
+        dur = 800; easing = 'ease-out';
+    }
+
+    if (!p.style.width) p.style.width = size + 'px';
+    if (!p.style.height) p.style.height = size + 'px';
+    p.style.opacity = '0';
+    p.style.position = 'absolute';
+    p.style.top = '0';
+    p.style.left = '0';
+    p.style.pointerEvents = 'none';
+
+    particlePool.appendChild(p);
+
+    if (p.animate) {
+      p.animate([
+        { transform: `translate3d(${x}px,${y}px,0) scale(0.5) rotate(0deg)`, opacity: 0, offset: 0 },
+        { transform: `translate3d(${x + dx * 0.3}px,${y + dy * 0.2}px,0) scale(1) rotate(${Math.random() * 90}deg)`, opacity: 0.9, offset: 0.15 },
+        { transform: `translate3d(${x + dx}px,${y + dy}px,0) scale(0.4) rotate(${Math.random() * 360}deg)`, opacity: 0, offset: 1 }
+      ], {
+        duration: dur, delay: delay || 0,
+        easing: easing, fill: 'forwards'
+      });
+      setTimeout(() => p.remove(), dur + (delay || 0) + 50);
+    } else { p.remove(); }
+  }
+
+  function dissolveBurst(x, y, color, count, delay) {
+    const mat = currentMaterialObj;
+    const type = mat.particleType;
+    const totalCount = mat.particleCount || count || 3;
+    for (let i = 0; i < totalCount; i++) {
+      spawnParticle(x, y, color, type, (delay || 0) + i * 30);
+    }
+  }
+
+  /* ===== DRAG & DROP ===== */
+  function startDrag(e, idx) {
+    if (gameOver) return;
+    if (tutorialActive) closeTutorial();
+    const piece = pieces[idx];
+    if (piece.used || dragState) return;
+    e.preventDefault();
+    initAudio();
+
+    updateMetrics();
+
+    const slot = piecesEl.children[idx];
+    slot.classList.add('dragging');
+
+    const cellSize = boardMetrics.cellSize;
+    const ghostGap = boardMetrics.gap;
+    const rows = piece.shape.length;
+    const cols = piece.shape[0].length;
+
+    const ghost = document.createElement('div');
+    ghost.className = 'drag-ghost';
+    ghost.style.gridTemplateColumns = `repeat(${cols}, ${cellSize}px)`;
+    ghost.style.gridTemplateRows = `repeat(${rows}, ${cellSize}px)`;
+    ghost.style.gridAutoRows = `${cellSize}px`;
+    ghost.style.gridAutoColumns = `${cellSize}px`;
+    ghost.style.gap = ghostGap + 'px';
+    ghost.style.width = (cols * cellSize + (cols - 1) * ghostGap) + 'px';
+    ghost.style.height = (rows * cellSize + (rows - 1) * ghostGap) + 'px';
+
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const gc = document.createElement('div');
+        const isEmpty = !piece.shape[r][c];
+        gc.className = 'ghost-cell' + (isEmpty ? ' empty' : '');
+        gc.style.width = cellSize + 'px';
+        gc.style.height = cellSize + 'px';
+        // ТОЛЬКО для заполненных — цвет
+        if (!isEmpty) {
+          gc.style.background = piece.color;
+          gc.style.color = piece.color;
+        }
+        // Для пустых — стили из .empty { ... !important }
+        ghost.appendChild(gc);
+      }
+    }
+
+    if (shadowEl) shadowEl.remove();
+    shadowEl = document.createElement('div');
+    shadowEl.className = 'drag-shadow';
+    const sw = (cols * cellSize + (cols - 1) * ghostGap) * 1.1;
+    const sh = (rows * cellSize + (rows - 1) * ghostGap) * 1.1;
+    shadowEl.style.width = sw + 'px';
+    shadowEl.style.height = sh + 'px';
+    shadowEl.style.opacity = '0';
+    document.body.appendChild(shadowEl);
+
+    const gridEl = slot.querySelector('.piece-grid');
+    const gridRect = gridEl.getBoundingClientRect();
+    const startCenterX = gridRect.left + gridRect.width / 2;
+    const startCenterY = gridRect.top + gridRect.height / 2;
+
+    const offsetX = e.clientX - startCenterX;
+    const offsetY = e.clientY - startCenterY;
+
+    dragState = {
+      idx, piece, ghost, slot,
+      pointerId: e.pointerId,
+      offsetX, offsetY,
+      lastX: startCenterX,
+      lastY: startCenterY,
+      startX: startCenterX,
+      startY: startCenterY
+    };
+
+    ghostTargetX = startCenterX;
+    ghostTargetY = startCenterY;
+    ghostCurrentX = startCenterX;
+    ghostCurrentY = startCenterY;
+    ghostVelX = 0;
+    ghostVelY = 0;
+    ghostStartTime = performance.now();
+    lastGhostT = performance.now();
+
+    shadowTargetX = startCenterX;
+    shadowTargetY = startCenterY + 20;
+    shadowCurrentX = startCenterX;
+    shadowCurrentY = startCenterY + 20;
+
+    const mat = currentMaterialObj.physics;
+    ghost.style.transform =
+      `translate3d(${startCenterX}px, ${startCenterY}px, 0) translate(-50%, -50%) ` +
+      `scale(${mat.pickupScaleX}, ${mat.pickupScaleY})`;
+    document.body.appendChild(ghost);
+
+    vibrate(8);
+
+    document.addEventListener('pointermove', onDragMove, { passive: false });
+    document.addEventListener('pointerup', onDragEnd);
+    document.addEventListener('pointercancel', onDragEnd);
+
+    startGhostSmooth();
+  }
+
+  function onDragMove(e) {
+    if (!dragState || e.pointerId !== dragState.pointerId) return;
+    e.preventDefault();
+
+    const targetX = e.clientX - dragState.offsetX;
+    const targetY = e.clientY - dragState.offsetY;
+
+    dragState.lastX = targetX;
+    dragState.lastY = targetY;
+
+    ghostTargetX = targetX;
+    ghostTargetY = targetY;
+    shadowTargetX = targetX;
+    shadowTargetY = targetY + 25;
+  }
+
+  function startGhostSmooth() {
+    if (ghostSmoothRAF) return;
+
+    function tick(t) {
+      if (!dragState) { ghostSmoothRAF = null; return; }
+
+      const mat = currentMaterialObj.physics;
+      const dt = Math.min(32, t - lastGhostT) || 16;
+      lastGhostT = t;
+      const elapsed = t - ghostStartTime;
+
+      const LERP = mat.lerp;
+      const LERP_SHADOW = 0.35;
+
+      const newX = ghostCurrentX + (ghostTargetX - ghostCurrentX) * LERP;
+      const newY = ghostCurrentY + (ghostTargetY - ghostCurrentY) * LERP;
+
+      const vx = newX - ghostCurrentX;
+      const vy = newY - ghostCurrentY;
+
+      ghostCurrentX = newX;
+      ghostCurrentY = newY;
+
+      ghostVelX = ghostVelX * 0.6 + vx * 0.4;
+      ghostVelY = ghostVelY * 0.6 + vy * 0.4;
+
+      shadowCurrentX += (shadowTargetX - shadowCurrentX) * LERP_SHADOW;
+      shadowCurrentY += (shadowTargetY - shadowCurrentY) * LERP_SHADOW;
+
+      let pickupScaleX = 1, pickupScaleY = 1, pickupRotate = 0;
+      if (elapsed < 280) {
+        const p = elapsed / 280;
+        if (p < 0.55) {
+          const k = p / 0.55;
+          pickupScaleX = mat.pickupScaleX + k * (1.15 - mat.pickupScaleX);
+          pickupScaleY = mat.pickupScaleY + k * (mat.pickupOvershoot - mat.pickupScaleY);
+          pickupRotate = -8 + k * 11;
+        } else {
+          const k = (p - 0.55) / 0.45;
+          pickupScaleX = 1.15 - k * 0.15;
+          pickupScaleY = mat.pickupOvershoot - k * (mat.pickupOvershoot - 1);
+          pickupRotate = 3 - k * 4;
+        }
+      }
+
+      const speed = Math.sqrt(ghostVelX * ghostVelX + ghostVelY * ghostVelY);
+      const stretch = Math.min(speed * 0.03 * mat.stretch, 0.28 * mat.stretch);
+
+      const angleDeg = speed > 0.6 ? Math.atan2(ghostVelY, ghostVelX) * 180 / Math.PI : 0;
+      const scaleX = pickupScaleX * (1 + stretch);
+      const scaleY = pickupScaleY * (1 - stretch * 0.6);
+
+      dragState.ghost.style.transform =
+        `translate3d(${ghostCurrentX}px, ${ghostCurrentY}px, 0) ` +
+        `translate(-50%, -50%) ` +
+        `rotate(${angleDeg + pickupRotate}deg) ` +
+        `scale(${scaleX}, ${scaleY}) ` +
+        `rotate(${-angleDeg}deg)`;
+
+      if (speed > 1 && mat.wobble > 0) {
+        const cells = dragState.ghost.children;
+        const timeSec = t / 1000;
+        for (let i = 0; i < cells.length; i++) {
+          const cell = cells[i];
+          if (cell.classList.contains('empty')) continue;
+          const delay = (i % 4) * 0.008 + Math.floor(i / 4) * 0.012;
+          const wobble = Math.sin(timeSec * 12 + delay * 100) * 0.04 * mat.wobble * Math.min(1, speed / 4);
+          cell.style.transform = `scale(${1 + wobble}, ${1 - wobble * 0.6}) rotate(${wobble * 40}deg)`;
+        }
+      }
+
+      if (shadowEl) {
+        shadowEl.style.transform =
+          `translate3d(${shadowCurrentX - shadowEl.offsetWidth / 2}px, ` +
+          `${shadowCurrentY - shadowEl.offsetHeight / 2}px, 0) ` +
+          `scale(${Math.max(0.7, 1 - stretch * 0.3)})`;
+        shadowEl.style.opacity = String(Math.max(0.4, 1 - stretch * 1.5));
+      }
+
+      const pos = computePlacement(ghostTargetX, ghostTargetY);
+      highlightPreview(pos.r, pos.c, pos.valid);
+
+      ghostSmoothRAF = requestAnimationFrame(tick);
+    }
+    ghostSmoothRAF = requestAnimationFrame(tick);
+  }
+
+  function computePlacement(centerX, centerY) {
+    const piece = dragState.piece;
+    const m = boardMetrics;
+    const rows = piece.shape.length;
+    const cols = piece.shape[0].length;
+    const relX = centerX - m.left - m.pad;
+    const relY = centerY - m.top - m.pad;
+    const step = m.cellSize + m.gap;
+    const pieceCX = (cols * step - m.gap) / 2;
+    const pieceCY = (rows * step - m.gap) / 2;
+    const col = Math.round((relX - pieceCX) / step);
+    const row = Math.round((relY - pieceCY) / step);
+    return { r: row, c: col, valid: canPlace(piece.shape, row, col) };
+  }
+
+  function canPlace(shape, row, col) {
+    for (let r = 0; r < shape.length; r++) {
+      for (let c = 0; c < shape[0].length; c++) {
+        if (!shape[r][c]) continue;
+        const br = row + r, bc = col + c;
+        if (br < 0 || br >= SIZE || bc < 0 || bc >= SIZE) return false;
+        if (board[br][bc].filled) return false;
+      }
+    }
+    return true;
+  }
+
+  function highlightPreview(row, col, valid) {
+    clearPreview();
+    if (!dragState) return;
+    const { piece } = dragState;
+    const cls = valid ? 'preview-ok' : 'preview-bad';
+    for (let r = 0; r < piece.shape.length; r++) {
+      for (let c = 0; c < piece.shape[0].length; c++) {
+        if (!piece.shape[r][c]) continue;
+        const br = row + r, bc = col + c;
+        if (br < 0 || br >= SIZE || bc < 0 || bc >= SIZE) continue;
+        getCellEl(br, bc).classList.add(cls);
+      }
+    }
+  }
+
+  function clearPreview() {
+    const els = boardEl.querySelectorAll('.preview-ok, .preview-bad');
+    for (let i = 0; i < els.length; i++) {
+      els[i].classList.remove('preview-ok', 'preview-bad');
+    }
+  }
+
+  function onDragEnd(e) {
+    if (!dragState || e.pointerId !== dragState.pointerId) return;
+    document.removeEventListener('pointermove', onDragMove);
+    document.removeEventListener('pointerup', onDragEnd);
+    document.removeEventListener('pointercancel', onDragEnd);
+
+    if (ghostSmoothRAF) { cancelAnimationFrame(ghostSmoothRAF); ghostSmoothRAF = null; }
+
+    const centerX = e.clientX - dragState.offsetX;
+    const centerY = e.clientY - dragState.offsetY;
+    const pos = computePlacement(centerX, centerY);
+    clearPreview();
+
+    const { idx, ghost, slot, piece } = dragState;
+
+    if (!pos.valid) {
+      const mat = currentMaterialObj.physics;
+      const gridEl = slot.querySelector('.piece-grid');
+      const gridRect = gridEl.getBoundingClientRect();
+      const startCenterX = gridRect.left + gridRect.width / 2;
+      const startCenterY = gridRect.top + gridRect.height / 2;
+
+      const returnStartX = ghostCurrentX;
+      const returnStartY = ghostCurrentY;
+      const returnStartT = performance.now();
+      const returnDuration = mat.returnDuration;
+
+      slot.classList.add('returning');
+
+      const startVelMag = Math.sqrt(ghostVelX * ghostVelX + ghostVelY * ghostVelY);
+      const startRotate = Math.min(8, startVelMag * 0.3) * (Math.random() > 0.5 ? 1 : -1);
+
+      function returnTick(t) {
+        const elapsed = t - returnStartT;
+        const p = Math.min(1, elapsed / returnDuration);
+
+        let eased;
+        if (p < 0.7) {
+          const k = p / 0.7;
+          eased = 1 - Math.pow(1 - k, 3);
+        } else {
+          const k = (p - 0.7) / 0.3;
+          eased = 1 + Math.sin(k * Math.PI * 2) * mat.returnBounce * (1 - k);
+        }
+
+        const curX = returnStartX + (startCenterX - returnStartX) * eased;
+        const curY = returnStartY + (startCenterY - returnStartY) * eased;
+        const curScale = 1 - eased * 0.5;
+        const curRot = startRotate * (1 - eased);
+        const curOpacity = p < 0.8 ? 1 : Math.max(0, 1 - (p - 0.8) / 0.2);
+
+        ghost.style.transform =
+          `translate3d(${curX}px, ${curY}px, 0) translate(-50%, -50%) ` +
+          `scale(${curScale}) rotate(${curRot}deg)`;
+        ghost.style.opacity = String(curOpacity);
+
+        if (shadowEl) {
+          shadowEl.style.transform =
+            `translate3d(${curX - shadowEl.offsetWidth / 2}px, ${curY - shadowEl.offsetHeight / 2 + 25}px, 0) ` +
+            `scale(${Math.max(0.4, 1 - eased * 0.5)})`;
+          shadowEl.style.opacity = String(Math.max(0, 0.4 * (1 - eased)));
+        }
+
+        if (p < 1) {
+          requestAnimationFrame(returnTick);
+        } else {
+          ghost.remove();
+          if (shadowEl) { shadowEl.remove(); shadowEl = null; }
+          slot.classList.remove('dragging');
+          setTimeout(() => slot.classList.remove('returning'), 300);
+        }
+      }
+      requestAnimationFrame(returnTick);
+
+      vibrate([12, 6, 12]);
+      dragState = null;
+      return;
+    }
+
+    ghost.remove();
+    if (shadowEl) { shadowEl.remove(); shadowEl = null; }
+    slot.classList.remove('dragging');
+    dragState = null;
+
+    placePiece(piece, pos.r, pos.c, idx);
+  }
+
+  /* ===== РАЗМЕЩЕНИЕ ===== */
+  function placePiece(piece, row, col, idx) {
+    for (let r = 0; r < piece.shape.length; r++) {
+      for (let c = 0; c < piece.shape[0].length; c++) {
+        if (piece.shape[r][c]) {
+          board[row + r][col + c] = { filled: true, color: piece.color };
+        }
+      }
+    }
+    pieces[idx].used = true;
+    movesCount++;
+    playPlaceSound();
+    vibrate(15);
+    renderBoard();
+    renderPieces();
+    updateProgress();
+
+    const m = boardMetrics;
+    for (let rr = 0; rr < piece.shape.length; rr++) {
+      for (let cc = 0; cc < piece.shape[0].length; cc++) {
+        if (!piece.shape[rr][cc]) continue;
+        const cx = m.left + m.pad + (col + cc) * (m.cellSize + m.gap) + m.cellSize / 2;
+        const cy = m.top + m.pad + (row + rr) * (m.cellSize + m.gap) + m.cellSize / 2;
+        dissolveBurst(cx, cy, piece.color, 3, 0);
+      }
+    }
+
+    const fullRows = [];
+    const fullCols = [];
+    for (let r = 0; r < SIZE; r++) {
+      if (board[r].every(cell => cell.filled)) fullRows.push(r);
+    }
+    for (let c = 0; c < SIZE; c++) {
+      let all = true;
+      for (let r = 0; r < SIZE; r++) if (!board[r][c].filled) { all = false; break; }
+      if (all) fullCols.push(c);
+    }
+
+    const lines = fullRows.length + fullCols.length;
+    if (lines > 0) {
+      handleLineClear(fullRows, fullCols, lines);
+    } else {
+      if (comboStreak > 0) {
+        comboStreak = 0;
+        updateComboIndicator();
+      }
+      updateBest();
+      afterMove();
+    }
+  }
+
+  function handleLineClear(fullRows, fullCols, lines) {
+    const m = boardMetrics;
+    const mat = currentMaterialObj;
+    const cells = [];
+
+    fullRows.forEach(r => { for (let c = 0; c < SIZE; c++) cells.push([r, c]); });
+    fullCols.forEach(c => {
+      for (let r = 0; r < SIZE; r++) {
+        if (!fullRows.includes(r)) cells.push([r, c]);
+      }
+    });
+
+    let centerR = 0, centerC = 0;
+    cells.forEach(([r, c]) => { centerR += r; centerC += c; });
+    centerR /= cells.length;
+    centerC /= cells.length;
+
+    const maxDist = Math.sqrt(SIZE * SIZE + SIZE * SIZE) / 2;
+    const totalDuration = mat.dissolveDuration;
+    const maxDelay = 200;
+
+    cells.forEach(([r, c]) => {
+      const cell = getCellEl(r, c);
+      const color = board[r][c].color || '#ffd60a';
+
+      const dist = Math.sqrt((r - centerR) * (r - centerR) + (c - centerC) * (c - centerC));
+      const delay = (dist / maxDist) * maxDelay;
+
+      setTimeout(() => {
+        cell.classList.add('clearing');
+      }, delay);
+
+      const cx = m.left + m.pad + c * (m.cellSize + m.gap) + m.cellSize / 2;
+      const cy = m.top + m.pad + r * (m.cellSize + m.gap) + m.cellSize / 2;
+      dissolveBurst(cx, cy, color, 0, delay);
+    });
+
+    comboStreak++;
+    if (comboStreak > maxCombo) maxCombo = comboStreak;
+    const comboMult = 1 + (comboStreak - 1) * 0.5;
+    linesCleared += lines;
+
+    playClearSound(lines, comboStreak);
+    if (comboStreak >= 2) {
+      playComboSound(comboStreak);
+      showCombo(lines, comboStreak);
+    } else if (lines >= 2) {
+      showCombo(lines, 0);
+    }
+
+    vibrate(lines >= 2 ? [20, 30, 40] : 30);
+    if (lines >= 2) {
+      boardEl.classList.add('shake');
+      setTimeout(() => boardEl.classList.remove('shake'), 350);
+    }
+    if (comboStreak >= 3) {
+      boardEl.classList.add('shake-strong');
+      setTimeout(() => boardEl.classList.remove('shake-strong'), 500);
+    }
+
+    const gained = Math.round((lines === 1 ? 80 : lines === 2 ? 240 : lines === 3 ? 480 : 800) * comboMult);
+    score += gained;
+    updateScore(true);
+    updateBest();
+    updateComboIndicator();
+
+    checkAchievements();
+
+    if (clearTimeoutId) clearTimeout(clearTimeoutId);
+    clearTimeoutId = setTimeout(() => {
+      clearTimeoutId = null;
+
+      fullRows.forEach(r => { for (let c = 0; c < SIZE; c++) board[r][c] = { filled: false, color: null }; });
+      fullCols.forEach(c => { for (let r = 0; r < SIZE; r++) board[r][c] = { filled: false, color: null }; });
+
+      cells.forEach(([r, c]) => {
+        const cell = getCellEl(r, c);
+        cell.classList.remove('filled', 'clearing');
+        cell.style.background = '';
+        cell.style.color = '';
+        cell.style.transform = '';
+        cell.style.opacity = '';
+        cell.style.transition = '';
+      });
+
+      updateProgress();
+      afterMove();
+    }, totalDuration + maxDelay + 50);
+  }
+
+  function showCombo(lines, streak) {
+    let text;
+    if (streak >= 5) text = 'ЛЕГЕНДА ×' + streak;
+    else if (streak >= 3) text = 'ВИХРЬ ×' + streak;
+    else if (streak >= 2) text = 'КОМБО ×' + streak;
+    else if (lines >= 5) text = 'НЕВЕРОЯТНО';
+    else if (lines >= 4) text = 'МЕГА';
+    else if (lines >= 3) text = 'ТРОЙНО';
+    else if (lines >= 2) text = 'ДВОЙНО';
+    else text = '';
+
+    comboPopup.textContent = text;
+    comboPopup.classList.remove('show');
+    void comboPopup.offsetWidth;
+    comboPopup.classList.add('show');
+  }
+
+  function updateComboIndicator() {
+    if (comboStreak >= 2) {
+      comboIndicator.classList.add('active');
+      comboMultiplier.textContent = '×' + (1 + (comboStreak - 1) * 0.5);
+    } else {
+      comboIndicator.classList.remove('active');
+    }
+  }
+
+  function checkAchievements() {
+    const ach = loadAchievements();
+    const state = { score, lines: linesCleared, maxCombo, moves: movesCount };
+    ACHIEVEMENTS.forEach(a => {
+      if (!ach[a.id] && a.check(state)) {
+        ach[a.id] = true;
+        saveAchievements(ach);
+        showAchievementToast(a);
+      }
+    });
+  }
+
+  function showAchievementToast(a) {
+    achIcon.textContent = a.icon;
+    achDesc.textContent = a.desc;
+    achievementToast.classList.add('show');
+    playAchievementSound();
+    vibrate([10, 30, 10, 30, 10]);
+    setTimeout(() => achievementToast.classList.remove('show'), 3500);
+  }
+
+  function afterMove() {
+    if (pieces.every(p => p.used)) generatePieces();
+    if (!hasAnyMove()) setTimeout(showGameOver, 350);
+  }
+
+  function hasAnyMove() {
+    for (const piece of pieces) {
+      if (piece.used) continue;
+      for (let r = 0; r < SIZE; r++) {
+        for (let c = 0; c < SIZE; c++) {
+          if (canPlace(piece.shape, r, c)) return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  function showGameOver() {
+    gameOver = true;
+    finalScoreEl.textContent = score;
+    $('statLines').textContent = linesCleared;
+    $('statCombo').textContent = '×' + maxCombo;
+    $('statMoves').textContent = movesCount;
+    $('statDays').textContent = daysPlayed;
+    gameOverOverlay.classList.add('show');
+    playGameOverSound();
+    vibrate([30, 50, 30]);
+  }
+
+  function updateScore(bump) {
+    scoreEl.textContent = score;
+    if (bump) {
+      scoreBox.classList.remove('bump');
+      void scoreBox.offsetWidth;
+      scoreBox.classList.add('bump');
+    }
+  }
+
+  function updateBest() {
+    if (score > best) {
+      best = score;
+      bestEl.textContent = best;
+      saveBest(best);
+    }
+  }
+
+  function restart() {
+    if (clearTimeoutId) { clearTimeout(clearTimeoutId); clearTimeoutId = null; }
+    score = 0;
+    gameOver = false;
+    linesCleared = 0;
+    movesCount = 0;
+    comboStreak = 0;
+    maxCombo = 0;
+    gameOverOverlay.classList.remove('show');
+    updateScore();
+    updateComboIndicator();
+    initBoard();
+    generatePieces();
+  }
+
+  function applyTheme(name) {
+    document.body.setAttribute('data-theme', name);
+    saveTheme(name);
+    themeOptions.forEach(opt => opt.classList.toggle('active', opt.dataset.theme === name));
+    customColors.classList.toggle('show', name === 'custom');
+    renderBoard();
+    renderPieces();
+  }
+
+  function applyMaterial(id) {
+    const mat = MATERIALS.find(m => m.id === id);
+    if (!mat) return;
+    currentMaterialObj = mat;
+    document.body.setAttribute('data-material', id);
+    saveMaterial(id);
+    renderMaterialGrid();
+    renderBoard();
+    renderPieces();
+    vibrate(15);
+  }
+
+  function renderMaterialGrid() {
+    materialGrid.innerHTML = '';
+    MATERIALS.forEach(m => {
+      const btn = document.createElement('button');
+      btn.className = 'material-option' + (m.id === currentMaterialObj.id ? ' active' : '');
+      btn.innerHTML = `
+        <div class="mat-icon">${m.icon}</div>
+        <div class="mat-name">${m.name}</div>
+        <div class="mat-desc">${m.desc}</div>
+      `;
+      btn.addEventListener('click', () => applyMaterial(m.id));
+      materialGrid.appendChild(btn);
+    });
+  }
+
+  function applyCustomColors(c) {
+    const root = document.documentElement;
+    root.style.setProperty('--c-bg', c.bg);
+    root.style.setProperty('--c-accent', c.accent);
+  }
+
+  function readCustomColors() {
+    return { bg: $('cBg').value, accent: $('cAccent').value };
+  }
+
+  function loadAndApplyCustom() {
+    let c = loadCustomColors();
+    if (!c) c = { bg: '#050508', accent: '#ffd60a' };
+    $('cBg').value = c.bg;
+    $('cAccent').value = c.accent;
+    applyCustomColors(c);
+  }
+
+  $('restartBtn').addEventListener('click', () => { initAudio(); restart(); });
+  tutorialNext.addEventListener('click', () => {
+    if (tutorialStep < TUTORIAL_STEPS.length - 1) showTutorialStep(tutorialStep + 1);
+    else closeTutorial();
+  });
+  tutorialSkip.addEventListener('click', closeTutorial);
+
+  $('themeBtn').addEventListener('click', () => { initAudio(); themePanel.classList.add('show'); });
+  themeCloseBtn.addEventListener('click', () => {
+    themePanel.classList.remove('show');
+    if (document.body.getAttribute('data-theme') === 'custom') saveCustomColors(readCustomColors());
+  });
+  themeOptions.forEach(opt => opt.addEventListener('click', () => applyTheme(opt.dataset.theme)));
+  ['cBg', 'cAccent'].forEach(id => {
+    $(id).addEventListener('input', () => {
+      const c = readCustomColors();
+      applyCustomColors(c);
+      saveCustomColors(c);
+    });
+  });
+
+  $('materialBtn').addEventListener('click', () => {
+    initAudio();
+    renderMaterialGrid();
+    materialPanel.classList.add('show');
+  });
+  materialCloseBtn.addEventListener('click', () => materialPanel.classList.remove('show'));
+
+  soundBtn.addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    soundBtn.textContent = soundEnabled ? '🔊' : '🔇';
+    soundBtn.classList.toggle('off', !soundEnabled);
+    try { localStorage.setItem('bb_sound', soundEnabled ? '1' : '0'); } catch(e) {}
+    if (soundEnabled) { initAudio(); playTone(660, 0.08, 'sine', 0.1); }
+  });
+
+  window.addEventListener('resize', () => { sizeBoard(); updateMetrics(); });
+  window.addEventListener('orientationchange', () => setTimeout(() => { sizeBoard(); updateMetrics(); }, 250));
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('dblclick', e => e.preventDefault());
+
+  function start() {
+    best = loadBest();
+    bestEl.textContent = best;
+    updateDaysPlayed();
+    sizeBoard();
+    initBoard();
+    generatePieces();
+    updateMetrics();
+
+    loadAndApplyCustom();
+    applyTheme(loadTheme());
+    const savedMat = loadMaterial();
+    const mat = MATERIALS.find(m => m.id === savedMat) || MATERIALS[0];
+    currentMaterialObj = mat;
+    document.body.setAttribute('data-material', mat.id);
+    renderMaterialGrid();
+
+    if (!isTutorialDone()) setTimeout(startTutorial, 500);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+  setTimeout(() => { sizeBoard(); updateMetrics(); }, 150);
+  setTimeout(() => { sizeBoard(); updateMetrics(); }, 500);
+
+})();
+</script>
+
+</body>
+</html>
